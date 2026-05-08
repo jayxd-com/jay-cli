@@ -1,15 +1,10 @@
 #!/bin/bash
 # Info: Configures Laravel Reverb with unique ports and Traefik SSL routing
 
-# Load Libraries
+# Load Laravel Bootstrap
 LIB_ROOT="$(dirname "$0")/../../../lib"
-source "$LIB_ROOT/sail-compose-check"
+source "$LIB_ROOT/laravel-bootstrap.sh"
 source "$LIB_ROOT/port-check"
-
-if [ ! -f "vendor/bin/sail" ]; then
-    echo "❌ Execution Error: Sail binary not found."
-    exit 1
-fi
 
 COMPOSE_FILE=$(get_compose_file)
 echo "📡 Configuring Laravel Reverb WebSockets with SSL..."

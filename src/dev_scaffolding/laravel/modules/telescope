@@ -1,0 +1,20 @@
+#!/bin/bash
+# Info: Adds Laravel Telescope for local debugging
+
+# Load Laravel Bootstrap
+LIB_ROOT="$(dirname "$0")/../../../lib"
+source "$LIB_ROOT/laravel-bootstrap.sh"
+
+echo "🔭 Adding Laravel Telescope..."
+
+# Require Telescope
+# It's recommended to install Telescope as a dev dependency unless you plan to use it in production. (add --dev if needed)
+./vendor/bin/sail composer require laravel/telescope
+
+# Install Telescope
+./vendor/bin/sail php artisan telescope:install
+
+# Migrate Database
+./vendor/bin/sail artisan migrate
+
+echo "✅ Laravel Telescope installed successfully."

@@ -38,6 +38,9 @@ is_installed() {
     
     case $mod in
         boost)
+            grep -q "laravel/boost" composer.json && return 0
+            ;;
+        horizon)
             grep -q "laravel/horizon" composer.json && return 0
             ;;
         octane)
@@ -45,6 +48,12 @@ is_installed() {
             ;;
         reverb)
             grep -q "laravel/reverb" composer.json && return 0
+            ;;
+        scout)
+            grep -q "laravel/scout" composer.json && return 0
+            ;;
+        telescope)
+            grep -q "laravel/telescope" composer.json && return 0
             ;;
     esac
     return 1

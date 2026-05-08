@@ -2,14 +2,9 @@
 # Info: Optimizes Laravel with Octane & FrankenPHP
 # Info: Includes global binary caching and Traefik port alignment
 
-# Load Libraries
+# Load Laravel Bootstrap
 LIB_ROOT="$(dirname "$0")/../../../lib"
-source "$LIB_ROOT/sail-compose-check"
-
-if [ ! -f "vendor/bin/sail" ]; then
-    echo "❌ Execution Error: Sail binary not found."
-    exit 1
-fi
+source "$LIB_ROOT/laravel-bootstrap.sh"
 
 COMPOSE_FILE=$(get_compose_file)
 CACHE_DIR="/opt/jay-cli/cache"

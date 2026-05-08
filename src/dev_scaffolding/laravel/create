@@ -2,8 +2,11 @@
 # Info: Provision a new agency-grade Laravel project
 # Info: --solo: Install in root folder (defaults to 'backend/')
 
+# Resolve absolute script directory before changing dirs
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # Load the library
-LIB_PATH="$(dirname "$0")/../../lib/sail-compose-check"
+LIB_PATH="$SCRIPT_DIR/../../lib/sail-compose-check"
 [ -f "$LIB_PATH" ] && source "$LIB_PATH"
 
 PROJECT_NAME=$1
@@ -48,7 +51,6 @@ if [ -n "$COMPOSE_FILE" ] && [ -f .env ]; then
 fi
 
 # 4. Trigger Sailify (Modules Integration)
-SCRIPT_DIR=$(dirname "$0")
 if [ -f "$SCRIPT_DIR/modules/sailify" ]; then
     echo "🔧 Running SSL and Traefik configuration..."
     bash "$SCRIPT_DIR/modules/sailify" "$PROJECT_NAME"

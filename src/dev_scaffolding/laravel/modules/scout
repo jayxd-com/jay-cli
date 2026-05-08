@@ -1,0 +1,16 @@
+#!/bin/bash
+# Info: Adds Laravel Scout for full-text search
+
+# Load Laravel Bootstrap
+LIB_ROOT="$(dirname "$0")/../../../lib"
+source "$LIB_ROOT/laravel-bootstrap.sh"
+
+echo "🔍 Adding Laravel Scout..."
+
+# 1. Require Scout
+./vendor/bin/sail composer require laravel/scout --no-interaction
+
+# 2. Publish Configuration
+./vendor/bin/sail php artisan vendor:publish --provider="Laravel\Scout\ScoutServiceProvider"
+
+echo "✅ Laravel Scout installed successfully."

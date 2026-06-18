@@ -1,0 +1,6 @@
+[book]
+authors = ["Jay (Jawad Multani)"]
+language = "en"
+multilingual = false
+src = "src"
+title = "🦁 Jay-CLI Refactoring Guide: Migrating to Rust"

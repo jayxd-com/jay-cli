@@ -1,0 +1,11 @@
+[package]
+name = "jay-cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+colored = "3.1"
+indoc = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+yaml_serde = "0.10"
